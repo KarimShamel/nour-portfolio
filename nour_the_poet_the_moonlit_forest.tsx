@@ -60,7 +60,7 @@ const STORAGE_KEY = 'nour_moonlit_forest_cms_v1';
 
 const DEFAULT_SETTINGS = {
   displayName: 'Nour The Poet',
-  arabicName: 'نور ✨',
+  arabicName: 'نور ',
   tagline: 'A poet named light, with a universe inside.',
   arabicTagline: 'كلمات من قلب الشعر والفن وجمال الحياة.',
   shortDescription: 'an artist, named after light',
@@ -190,7 +190,7 @@ create extension if not exists "pgcrypto";
 create table if not exists public.site_settings (
   id uuid primary key default gen_random_uuid(),
   display_name text not null default 'Nour The Poet',
-  arabic_name text not null default 'نور ✨',
+  arabic_name text not null default 'نور ',
   tagline text,
   arabic_tagline text,
   short_description text,
