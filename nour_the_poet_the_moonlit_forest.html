@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nour The Poet — The Moonlit Forest</title>
+  <meta name="description" content="A poet named light, with a universe inside. A moonlit enchanted forest portfolio of poetry, writing, indie games, art, and technology." />
+
+  <!-- Tailwind CSS via CDN for responsive utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond (literary serif), Plus Jakarta Sans (clean sans), Amiri (Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================================
+       DESIGN TOKENS — MOONLIT ENCHANTED FOREST
+       ====================================================================== */
+    :root {
+      --sage: #C8D8BE;
+      --forest: #819B83;
+      --blush: #F2C9D5;
+      --ivory: #F7F2E8;
+      --parchment: #E8DCC8;
+      --silver: #C8CCD6;
+      --midnight: #24344F;
+      --deep-forest: #18251F;
+      --charcoal: #343B38;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--deep-forest);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-literary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    }
+
+    /* Warm parchment surface for reading-heavy content */
+    .parchment-card {
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      border: 1px solid var(--parchment);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Atmospheric glass portal card */
+    .portal-card {
+      background-color: rgba(36, 52, 79, 0.42);
+      border: 1px solid rgba(200, 216, 190, 0.25);
+      backdrop-filter: blur(8px);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .portal-card:hover,
+    .portal-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--blush);
+      box-shadow: 0 16px 36px -10px rgba(242, 201, 213, 0.24);
+      outline: none;
+    }
+
+    /* Drifting CSS fireflies */
+    .firefly-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFF8E1 0%, #F2C9D5 55%, rgba(242, 201, 213, 0) 100%);
+      box-shadow: 0 0 10px 2px rgba(247, 242, 232, 0.65);
+      animation: floatFirefly 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes floatFirefly {
+      0% { transform: translate(0px, 0px) scale(0.8); opacity: 0.2; }
+      45% { opacity: 0.9; }
+      75% { transform: translate(18px, -24px) scale(1.15); opacity: 0.55; }
+      100% { transform: translate(-12px, -38px) scale(0.85); opacity: 0.2; }
+    }
+
+    /* Respect reduced-motion toggle & OS preference */
+    body.reduced-motion .firefly-dot,
+    body.reduced-motion .portal-card {
+      animation: none !important;
+      transition: none !important;
+    }
+    body.reduced-motion #firefly-layer {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .firefly-dot, .portal-card {
+        animation: none !important;
+        transition: none !important;
+      }
+      #firefly-layer {
+        display: none !important;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #121C17; }
+    ::-webkit-scrollbar-thumb { background: #819B83; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C8D8BE; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--blush);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#F2C9D5] selection:text-[#18251F]">
+
+  <!-- ======================================================================
+       GLOBAL STICKY HEADER
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: rgba(24, 37, 31, 0.9); border-color: rgba(200, 216, 190, 0.2);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Wordmark -->
+      <a href="#home" class="flex items-center gap-2.5 group rounded-lg p-1">
+        <svg class="w-5 h-5 text-[#F2C9D5] group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="header-brand" class="font-serif-literary text-xl sm:text-2xl font-semibold tracking-wide text-[#F7F2E8]">
+          Nour The Poet
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1" aria-label="Primary"></nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button id="btn-reduced-motion" type="button" title="Toggle Reduced Motion" aria-label="Toggle Reduced Motion" class="px-2.5 py-1.5 rounded-lg border border-[#C8D8BE]/25 text-xs text-[#C8D8BE] hover:bg-[#C8D8BE]/10 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="motion-label" class="hidden xl:inline">Motion: On</span>
+        </button>
+
+        <a href="#admin" id="btn-admin-nav" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-[#C8D8BE]/30 text-[#F7F2E8] hover:border-[#F2C9D5] hover:text-[#F2C9D5] transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span class="hidden sm:inline">Admin</span>
+        </a>
+
+        <button id="btn-mobile-menu" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg border border-[#C8D8BE]/25 text-[#F7F2E8]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden border-t px-4 py-4 space-y-1.5" style="background-color: #18251F; border-color: rgba(200, 216, 190, 0.2);"></div>
+  </header>
+
+  <!-- BREADCRUMB BAR -->
+  <div id="breadcrumb-bar" class="hidden border-b px-4 sm:px-6 lg:px-8 py-2.5" style="background-color: rgba(36, 52, 79, 0.35); border-color: rgba(200, 216, 190, 0.14);">
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm text-[#C8CCD6]">
+      <div class="flex items-center gap-2">
+        <a href="#home" class="hover:text-[#F2C9D5] transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          The Moonlit Forest
+        </a>
+        <span class="opacity-50">/</span>
+        <span id="breadcrumb-current" class="text-[#F7F2E8] font-medium"></span>
+      </div>
+      <span id="breadcrumb-moon" class="hidden sm:inline text-[#C8D8BE]/85 text-xs"></span>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION ROOT -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- FOOTER -->
+  <footer class="border-t py-8 px-4 sm:px-6 lg:px-8 mt-16" style="background-color: #121C17; border-color: rgba(200, 216, 190, 0.16);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#C8CCD6]">
+      <div class="text-center sm:text-left">
+        <p class="font-serif-literary text-lg text-[#F7F2E8]">
+          <span id="footer-brand">Nour The Poet</span>
+          <span id="footer-arabic" class="font-arabic text-[#F2C9D5] ml-1.5">نور</span>
+        </p>
+        <p id="footer-text" class="text-xs text-[#C8D8BE]/80 mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="#writing" class="hover:text-[#F2C9D5] transition">Writing</a>
+        <a href="#about" class="hover:text-[#F2C9D5] transition">About</a>
+        <a href="#contact" class="hover:text-[#F2C9D5] transition">Contact</a>
+        <a href="#admin" class="hover:text-[#F2C9D5] transition">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- READING MODE MODAL -->
+  <div id="reading-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 bg-[#18251F]/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reading-title">
+    <div class="parchment-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:p-10 relative">
+      <button id="btn-close-reading" type="button" aria-label="Close Reading Mode" class="sticky top-0 float-right p-2 rounded-full bg-[#E8DCC8] text-[#343B38] hover:bg-[#F2C9D5] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div id="reading-content"></div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-[#18251F]/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="parchment-card rounded-2xl p-6 max-w-sm w-full text-center space-y-4">
+      <svg class="w-8 h-8 text-red-700 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <h4 class="font-serif-literary text-2xl font-semibold text-[#18251F]">Delete this item?</h4>
+      <p class="text-xs text-[#343B38]/80">This action cannot be undone.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="btn-cancel-delete" type="button" class="px-4 py-2 rounded-lg bg-[#E8DCC8] text-[#343B38] text-xs font-medium">Cancel</button>
+        <button id="btn-confirm-delete" type="button" class="px-4 py-2 rounded-lg bg-red-700 text-white text-xs font-medium">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium"></div>
+
+  <!-- ======================================================================
+       APPLICATION LOGIC — VANILLA JS (Zero Build Step, GitHub Pages Ready)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'nour_moonlit_forest_cms_v2_no_emoji';
+      const ADMIN_DEMO_PASS = 'moonlight';
+
+      const DEFAULT_SETTINGS = {
+        displayName: 'Nour The Poet',
+        arabicName: 'نور',
+        tagline: 'A poet named light, with a universe inside.',
+        arabicTagline: 'كلمات من قلب الشعر والفن وجمال الحياة.',
+        shortDescription: 'an artist, named after light',
+        longIntroduction: "'Tis I, Nour, a poet named light. 'Tis I, Nour, a poet, indie author, game dev and artist with many names and passions, who has so many realities within.",
+        motto: 'NERD OUT! BE ARTISTIC! BE YOU!',
+        interests: ['Books', 'Art', 'Games', 'Nature', 'Writing', 'Poetry', 'Technology', 'Everything that inspires curiosity'],
+        personalDetails: 'Muslim, Egyptian, 22, ENFP woman.',
+        showPersonalDetails: true,
+        currentlyExploring: '',
+        publicEmail: '',
+        cvUrl: '',
+        footerText: 'Nour The Poet — A moonlit forest of words, art, games and technology.'
+      };
+
+      const DEFAULT_DATA = {
+        settings: DEFAULT_SETTINGS,
+        writing: [],
+        gamesArt: [],
+        techProjects: [],
+        collaborations: [],
+        socials: [],
+        about: {
+          education: [],
+          experience: [],
+          skills: [],
+          achievements: []
+        },
+        messages: []
+      };
+
+      const PORTALS = [
+        { id: 'writing', navLabel: 'Writing', subtitle: 'World One', title: "The Writer's Nook", description: 'Poetry, short stories, essays, indie books and literary reflections.' },
+        { id: 'games-art', navLabel: 'Games & Art', subtitle: 'World Two', title: "Little Worlds I've Made", description: 'Indie games, prototypes, illustrations and visual development.' },
+        { id: 'tech-projects', navLabel: 'Lab', subtitle: 'World Three', title: 'My Little Laboratory', description: 'Software, embedded systems, AI, robotics and creative engineering.' },
+        { id: 'collaborations', navLabel: 'Collabs', subtitle: 'World Four', title: 'Things We Built Together', description: 'Shared notebooks, team projects and collaborative creations.' },
+        { id: 'socials', navLabel: 'Socials', subtitle: 'World Five', title: 'Elsewhere in My Universe', description: 'Postcards, channels, writing platforms and online windows.' },
+        { id: 'about', navLabel: 'About', subtitle: 'World Six', title: 'The Girl Behind the Pages', description: 'Identity, cottage library, skills, background and CV.' },
+        { id: 'contact', navLabel: 'Contact', subtitle: 'World Seven', title: 'Leave a Little Letter', description: 'Collaboration inquiries, friendly notes and the lantern-lit mailbox.' }
+      ];
+
+      const SUPABASE_SQL_SCHEMA = `-- ============================================================
+-- NOUR THE POET — THE MOONLIT FOREST
+-- Production Supabase PostgreSQL Schema & Row Level Security
+-- ============================================================
+create extension if not exists "pgcrypto";
+
+create table if not exists public.writing_entries (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  summary text,
+  body text not null,
+  category text check (category in ('Poetry','Short Stories','Essays','Books & Publications')) default 'Poetry',
+  language text check (language in ('EN','AR')) default 'EN',
+  published_date date default current_date,
+  status text check (status in ('draft','published')) default 'draft',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.games_art_projects (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  project_type text,
+  dev_status text default 'In Progress',
+  role text,
+  description text,
+  image_url text,
+  demo_url text,
+  video_url text,
+  status text check (status in ('draft','published')) default 'draft',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.tech_projects (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  dev_status text default 'Completed',
+  summary text,
+  problem text,
+  solution text,
+  contribution text,
+  tools text,
+  github_url text,
+  live_url text,
+  status text check (status in ('draft','published')) default 'draft',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.collaborations (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  team text,
+  role text,
+  responsibilities text,
+  description text,
+  outcomes text,
+  credits text,
+  link_url text,
+  status text check (status in ('draft','published')) default 'draft',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.social_profiles (
+  id uuid primary key default gen_random_uuid(),
+  platform text not null,
+  url text not null,
+  description text,
+  status text check (status in ('draft','published')) default 'published',
+  created_at timestamptz default now()
+);
+
+create table if not exists public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  sender_name text not null,
+  sender_email text not null,
+  category text default 'Friendly Note',
+  message text not null,
+  created_at timestamptz default now()
+);
+
+alter table public.writing_entries enable row level security;
+alter table public.games_art_projects enable row level security;
+alter table public.tech_projects enable row level security;
+alter table public.collaborations enable row level security;
+alter table public.social_profiles enable row level security;
+alter table public.contact_messages enable row level security;
+
+create policy "Public read published writing" on public.writing_entries for select using (status = 'published');
+create policy "Public read published games_art" on public.games_art_projects for select using (status = 'published');
+create policy "Public read published tech" on public.tech_projects for select using (status = 'published');
+create policy "Public read published collabs" on public.collaborations for select using (status = 'published');
+create policy "Public read published socials" on public.social_profiles for select using (status = 'published');
+create policy "Public insert contact_messages" on public.contact_messages for insert with check (true);
+`;
+
+      // State
+      let store = loadStore();
+      let reducedMotion = false;
+      let adminAuthed = false;
+      let adminTab = 'overview';
+      let writingFilter = { search: '', category: 'All', language: 'All' };
+      let pendingDelete = null;
+      let toastTimer = null;
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_DATA,
+            ...parsed,
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+            about: { ...DEFAULT_DATA.about, ...(parsed.about || {}) }
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {
+          // Ignore quota errors gracefully
+        }
+      }
+
+      function genId() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getMoonPhaseName() {
+        const synodic = 29.53058867;
+        const knownNew = new Date('2025-01-29T12:36:00Z');
+        const diffDays = (Date.now() - knownNew.getTime()) / (1000 * 60 * 60 * 24);
+        const phase = ((diffDays % synodic) + synodic) % synodic;
+        if (phase < 1.85) return 'New Moon';
+        if (phase < 5.54) return 'Waxing Crescent';
+        if (phase < 9.23) return 'First Quarter';
+        if (phase < 12.92) return 'Waxing Gibbous';
+        if (phase < 16.61) return 'Full Moon';
+        if (phase < 20.30) return 'Waning Gibbous';
+        if (phase < 23.99) return 'Last Quarter';
+        if (phase < 27.68) return 'Waning Crescent';
+        return 'New Moon';
+      }
+
+      function showToast(msg, type = 'success') {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium';
+        if (type === 'error') {
+          el.style.backgroundColor = '#4A1F28';
+          el.style.borderColor = '#F2C9D5';
+          el.style.color = '#F7F2E8';
+        } else {
+          el.style.backgroundColor = '#24344F';
+          el.style.borderColor = '#C8D8BE';
+          el.style.color = '#F7F2E8';
+        }
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function portalIllustrationSVG(id) {
+        switch (id) {
+          case 'writing':
+            return `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
+              <path d="M25 82 V42 C25 18 95 18 95 42 V82" stroke="#C8D8BE" stroke-width="3" stroke-linecap="round"/>
+              <path d="M33 82 V44 C33 25 87 25 87 44 V82" stroke="#E8DCC8" stroke-width="1.5" stroke-dasharray="3 4"/>
+              <circle cx="32" cy="36" r="4" fill="#F2C9D5" opacity="0.9"/>
+              <circle cx="60" cy="20" r="4.5" fill="#F2C9D5" opacity="0.95"/>
+              <circle cx="88" cy="36" r="4" fill="#F2C9D5" opacity="0.9"/>
+              <path d="M46 68 L60 62 L74 68 L74 56 L60 50 L46 56 Z" fill="#F7F2E8" opacity="0.9"/>
+              <line x1="60" y1="50" x2="60" y2="62" stroke="#819B83" stroke-width="1.2"/>
+            </svg>`;
+          case 'games-art':
+            return `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
+              <rect x="30" y="34" width="60" height="40" rx="4" fill="#24344F" stroke="#C8D8BE" stroke-width="2"/>
+              <path d="M34 38 H58 V70 H34 Z" fill="#F7F2E8" opacity="0.9"/>
+              <path d="M62 38 H86 V70 H62 Z" fill="#E8DCC8" opacity="0.9"/>
+              <rect x="52" y="16" width="6" height="6" fill="#F2C9D5"/>
+              <rect x="64" y="12" width="5" height="5" fill="#C8D8BE"/>
+              <rect x="74" y="20" width="4" height="4" fill="#C8CCD6"/>
+              <path d="M42 46 H52 M42 52 H50 M68 46 H78 M68 52 H76" stroke="#819B83" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>`;
+          case 'tech-projects':
+            return `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
+              <path d="M30 78 V52 C30 30 90 30 90 52 V78 Z" fill="#24344F" stroke="#C8CCD6" stroke-width="2"/>
+              <line x1="60" y1="30" x2="60" y2="16" stroke="#C8CCD6" stroke-width="1.5"/>
+              <circle cx="60" cy="14" r="3.5" fill="#F2C9D5"/>
+              <circle cx="60" cy="52" r="10" stroke="#C8D8BE" stroke-width="1.5"/>
+              <circle cx="60" cy="52" r="3" fill="#C8D8BE"/>
+              <path d="M18 68 H30 M90 68 H102" stroke="#C8D8BE" stroke-width="1.5"/>
+              <circle cx="16" cy="68" r="2.5" fill="#C8CCD6"/>
+              <circle cx="104" cy="68" r="2.5" fill="#C8CCD6"/>
+            </svg>`;
+          case 'collaborations':
+            return `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
+              <path d="M30 76 C30 50 55 50 60 32 C65 50 90 50 90 76" stroke="#C8D8BE" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="60" cy="28" r="7" fill="#F2C9D5" opacity="0.9"/>
+              <circle cx="30" cy="62" r="5.5" fill="#E8DCC8"/>
+              <circle cx="90" cy="62" r="5.5" fill="#E8DCC8"/>
+              <circle cx="60" cy="54" r="4.5" fill="#C8CCD6"/>
+              <path d="M30 62 L60 54 L90 62" stroke="#C8CCD6" stroke-width="1.2" stroke-dasharray="3 3"/>
+            </svg>`;
+          case 'socials':
+            return `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
+              <rect x="24" y="34" width="44" height="32" rx="3" transform="rotate(-8 24 34)" fill="#F7F2E8" stroke="#C8D8BE" stroke-width="1.5"/>
+              <rect x="52" y="28" width="44" height="32" rx="3" transform="rotate(6 52 28)" fill="#E8DCC8" stroke="#F2C9D5" stroke-width="1.5"/>
+              <circle cx="82" cy="40" r="4" fill="#F2C9D5"/>
+              <path d="M36 52 L44 44 L52 50" stroke="#819B83" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="48" cy="20" r="2.5" fill="#C8CCD6"/>
+              <circle cx="98" cy="22" r="2" fill="#F2C9D5"/>
+            </svg>`;
+          case 'about':
+            return `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
+              <path d="M22 46 L60 18 L98 46" stroke="#C8D8BE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="34" y="46" width="52" height="34" rx="2" fill="#E8DCC8" opacity="0.92"/>
+              <path d="M49 80 V58 C49 52 71 52 71 58 V80 Z" fill="#819B83"/>
+              <circle cx="66" cy="68" r="2" fill="#F2C9D5"/>
+              <circle cx="60" cy="34" r="4" fill="#24344F" stroke="#F7F2E8" stroke-width="1.5"/>
+            </svg>`;
+          default:
+            return `<svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto" fill="none" aria-hidden="true">
+              <line x1="60" y1="54" x2="60" y2="82" stroke="#E8DCC8" stroke-width="3"/>
+              <path d="M36 54 V38 C36 28 84 28 84 38 V54 Z" fill="#24344F" stroke="#C8D8BE" stroke-width="2"/>
+              <rect x="46" y="42" width="28" height="10" rx="2" fill="#F7F2E8"/>
+              <path d="M46 42 L60 49 L74 42" stroke="#819B83" stroke-width="1.2"/>
+              <circle cx="94" cy="28" r="5" fill="#F2C9D5" opacity="0.9"/>
+              <circle cx="94" cy="28" r="9" stroke="#F2C9D5" stroke-width="1" opacity="0.4"/>
+            </svg>`;
+        }
+      }
+
+      function worldHeaderHTML(subtitle, title, description) {
+        return `
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#24344F]/70 border border-[#C8D8BE]/25 text-xs uppercase tracking-[0.2em] text-[#C8D8BE] mb-3">
+              <svg class="w-3 h-3 text-[#F2C9D5]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>
+              <span>${esc(subtitle)}</span>
+            </div>
+            <h1 class="font-serif-literary text-4xl sm:text-5xl font-semibold text-[#F7F2E8]">${esc(title)}</h1>
+            <p class="text-sm sm:text-base text-[#E8DCC8]/85 mt-3 leading-relaxed">${esc(description)}</p>
+          </div>
+        `;
+      }
+
+      function emptyStateHTML(title, description, actionLabel, actionHref) {
+        return `
+          <div class="parchment-card rounded-2xl p-10 text-center max-w-xl mx-auto space-y-3">
+            <svg class="w-9 h-9 text-[#819B83] mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1L12 3z"/>
+            </svg>
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F]">${esc(title)}</h3>
+            <p class="text-sm text-[#343B38]/80 leading-relaxed">${esc(description)}</p>
+            <a href="${esc(actionHref)}" class="inline-block mt-2 px-5 py-2.5 rounded-full bg-[#24344F] text-[#F7F2E8] hover:bg-[#18251F] text-xs font-medium transition">
+              ${esc(actionLabel)}
+            </a>
+          </div>
+        `;
+      }
+
+      // ======================================================================
+      // RENDER HEADER / FOOTER / CHROME
+      // ======================================================================
+      function currentRoute() {
+        const h = (window.location.hash || '#home').replace(/^#/, '').trim();
+        return h || 'home';
+      }
+
+      function renderChrome(route) {
+        document.getElementById('header-brand').textContent = store.settings.displayName;
+        document.getElementById('footer-brand').textContent = store.settings.displayName;
+        document.getElementById('footer-arabic').textContent = store.settings.arabicName;
+        document.getElementById('footer-text').textContent = store.settings.footerText;
+
+        const desktopNav = document.getElementById('desktop-nav');
+        desktopNav.innerHTML =
+          `<a href="#home" class="px-3 py-1.5 rounded-lg text-sm transition ${route === 'home' ? 'bg-[#C8D8BE]/20 text-[#C8D8BE] font-medium' : 'text-[#E8DCC8] hover:text-[#F7F2E8] hover:bg-white/5'}">Forest</a>` +
+          PORTALS.map(p =>
+            `<a href="#${p.id}" class="px-3 py-1.5 rounded-lg text-sm transition ${route === p.id ? 'bg-[#C8D8BE]/20 text-[#C8D8BE] font-medium' : 'text-[#E8DCC8] hover:text-[#F7F2E8] hover:bg-white/5'}">${esc(p.navLabel)}</a>`
+          ).join('');
+
+        const drawer = document.getElementById('mobile-drawer');
+        drawer.innerHTML =
+          `<a href="#home" class="block px-3 py-2.5 rounded-lg text-sm ${route === 'home' ? 'bg-[#C8D8BE]/20 text-[#C8D8BE] font-medium' : 'text-[#F7F2E8]'}">Enter the Forest (Home)</a>` +
+          PORTALS.map(p =>
+            `<a href="#${p.id}" class="block px-3 py-2.5 rounded-lg text-sm ${route === p.id ? 'bg-[#C8D8BE]/20 text-[#C8D8BE] font-medium' : 'text-[#E8DCC8]'}">${esc(p.title)}</a>`
+          ).join('');
+
+        const bcBar = document.getElementById('breadcrumb-bar');
+        if (route === 'home') {
+          bcBar.classList.add('hidden');
+        } else {
+          bcBar.classList.remove('hidden');
+          const p = PORTALS.find(x => x.id === route);
+          document.getElementById('breadcrumb-current').textContent = route === 'admin' ? 'Admin Dashboard' : (p ? p.title : route);
+          document.getElementById('breadcrumb-moon').textContent = getMoonPhaseName();
+        }
+      }
+
+      // ======================================================================
+      // RENDER VIEWS
+      // ======================================================================
+      function renderHome() {
+        const s = store.settings;
+        const fireflies = Array.from({ length: 16 }).map((_, i) => {
+          const left = 6 + ((i * 19 + (i % 3) * 7) % 88);
+          const top = 10 + ((i * 23 + (i % 5) * 9) % 78);
+          const size = 3 + (i % 3);
+          const delay = ((i * 0.7) % 6).toFixed(1);
+          const dur = 7 + (i % 5) * 2;
+          return `<span class="firefly-dot" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;animation-delay:${delay}s;animation-duration:${dur}s;"></span>`;
+        }).join('');
+
+        const exploringHTML = s.currentlyExploring
+          ? `<div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#24344F]/70 border border-[#C8CCD6]/25 text-xs sm:text-sm text-[#F7F2E8]">
+              <span class="text-[#C8D8BE] font-medium">Currently exploring:</span>
+              <span>${esc(s.currentlyExploring)}</span>
+            </div>`
+          : '';
+
+        const portalsHTML = PORTALS.map(p => `
+          <a href="#${p.id}" class="portal-card text-left rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] uppercase tracking-[0.18em] text-[#C8D8BE] font-semibold">${esc(p.subtitle)}</span>
+                <svg class="w-4 h-4 text-[#F2C9D5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+              <div class="py-2 mb-3">${portalIllustrationSVG(p.id)}</div>
+              <h3 class="font-serif-literary text-2xl font-semibold text-[#F7F2E8] mb-2">${esc(p.title)}</h3>
+              <p class="text-sm text-[#E8DCC8]/85 leading-relaxed">${esc(p.description)}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 text-xs font-medium text-[#F2C9D5]">Step through portal</div>
+          </a>
+        `).join('');
+
+        return `
+          <section class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b" style="background: radial-gradient(ellipse at 50% 18%, rgba(36,52,79,0.92) 0%, rgba(24,37,31,1) 70%); border-color: rgba(200,216,190,0.16);">
+            <div id="firefly-layer" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">${fireflies}</div>
+
+            <!-- Luminous SVG Moon -->
+            <div class="pointer-events-none absolute top-10 right-[10%] sm:right-[16%] w-24 h-24 sm:w-32 sm:h-32 rounded-full opacity-90" aria-hidden="true" style="background: radial-gradient(circle at 35% 35%, #F7F2E8 0%, #C8CCD6 68%, rgba(200,204,214,0.1) 100%); box-shadow: 0 0 60px 18px rgba(247,242,232,0.18);"></div>
+
+            <!-- Layered Forest Silhouettes -->
+            <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-40" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,200 L0,130 L45,95 L80,145 L140,75 L200,150 L260,110 L330,155 L410,90 L480,145 L560,115 L640,160 L720,95 L800,150 L880,105 L960,155 L1040,85 L1120,145 L1200,100 L1280,150 L1360,80 L1440,135 L1440,200 Z" fill="#121C17"/>
+              <path d="M0,200 L0,160 L90,120 L170,165 L270,125 L360,170 L460,130 L570,175 L690,128 L810,170 L930,135 L1050,172 L1170,125 L1290,168 L1440,130 L1440,200 Z" fill="#0D1511"/>
+            </svg>
+
+            <div class="relative z-10 max-w-4xl mx-auto text-center">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#C8D8BE]/30 bg-[#18251F]/65 text-xs sm:text-sm text-[#C8D8BE] mb-6 backdrop-blur-sm">
+                <svg class="w-3.5 h-3.5 text-[#F7F2E8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>${esc(getMoonPhaseName())}</span>
+                <span class="opacity-40">|</span>
+                <span class="font-arabic text-[#F2C9D5]">${esc(s.arabicName)}</span>
+              </div>
+
+              <h1 class="font-serif-literary text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#F7F2E8] leading-tight">
+                ${esc(s.displayName)}
+              </h1>
+
+              <p class="font-serif-literary italic text-2xl sm:text-3xl text-[#F2C9D5] mt-4">"${esc(s.tagline)}"</p>
+              <p dir="rtl" class="font-arabic text-xl sm:text-2xl text-[#C8D8BE] mt-3 leading-relaxed">${esc(s.arabicTagline)}</p>
+              <p class="max-w-xl mx-auto text-sm sm:text-base text-[#E8DCC8]/90 mt-5 leading-relaxed">${esc(s.shortDescription)}</p>
+
+              ${exploringHTML}
+
+              <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+                <button type="button" id="btn-enter-universe" class="px-7 py-3.5 rounded-full font-medium text-[#18251F] bg-[#C8D8BE] hover:bg-[#F2C9D5] transition shadow-lg shadow-[#C8D8BE]/20">
+                  Enter My Little Universe
+                </button>
+                <a href="#about" class="px-6 py-3.5 rounded-full font-medium text-[#F7F2E8] border border-[#C8D8BE]/40 hover:border-[#F2C9D5] hover:text-[#F2C9D5] transition">
+                  Meet Nour
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section id="portals-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+              <p class="text-xs uppercase tracking-[0.22em] text-[#C8D8BE] font-semibold mb-2">Seven Enchanted Pathways</p>
+              <h2 class="font-serif-literary text-3xl sm:text-4xl font-semibold text-[#F7F2E8]">Choose a Portal to Explore</h2>
+              <p class="text-sm sm:text-base text-[#C8CCD6] mt-2">Every glowing doorway leads to a different corner of this moonlit forest.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${portalsHTML}</div>
+
+            <div class="mt-16 parchment-card rounded-2xl p-8 text-center max-w-3xl mx-auto">
+              <p class="font-serif-literary italic text-lg sm:text-xl text-[#343B38] leading-relaxed">"${esc(s.longIntroduction)}"</p>
+              <p class="mt-4 text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-[#819B83]">${esc(s.motto)}</p>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderWriting() {
+        const published = store.writing.filter(w => w.status === 'published');
+        const q = writingFilter.search.toLowerCase();
+        const filtered = published.filter(w => {
+          const okCat = writingFilter.category === 'All' || w.category === writingFilter.category;
+          const okLang = writingFilter.language === 'All' || w.language === writingFilter.language;
+          const okQ = !q || w.title.toLowerCase().includes(q) || (w.summary || '').toLowerCase().includes(q) || (w.body || '').toLowerCase().includes(q);
+          return okCat && okLang && okQ;
+        });
+
+        const bodyHTML = filtered.length === 0
+          ? emptyStateHTML("The shelves are waiting for Nour's words", 'No published writings match your filter yet. Add poems, stories, essays, or books from the Admin Dashboard — original line breaks and Arabic RTL formatting are preserved automatically.', 'Open Admin Dashboard', '#admin')
+          : `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${filtered.map(w => `
+                <article dir="${w.language === 'AR' ? 'rtl' : 'ltr'}" class="parchment-card rounded-2xl p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between text-xs text-[#819B83] font-semibold mb-2">
+                      <span>${esc(w.category)}</span>
+                      <span>${w.language === 'AR' ? 'العربية' : 'EN'}</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-[#18251F] mb-2 ${w.language === 'AR' ? 'font-arabic' : 'font-serif-literary'}">${esc(w.title)}</h3>
+                    ${w.summary ? `<p class="text-sm text-[#343B38]/80 mb-3 italic">${esc(w.summary)}</p>` : ''}
+                    <p class="text-sm text-[#343B38]/85 whitespace-pre-wrap line-clamp-4 ${w.language === 'AR' ? 'font-arabic text-base leading-relaxed' : 'font-serif-literary italic text-base'}">${esc(w.body)}</p>
+                  </div>
+                  <div class="mt-5 pt-3 border-t border-[#E8DCC8] flex items-center justify-between">
+                    <span class="text-xs text-[#343B38]/60">${esc(w.publishedDate || '')}</span>
+                    <button type="button" data-read-id="${esc(w.id)}" class="btn-read-writing text-sm font-semibold text-[#24344F] hover:text-[#819B83] transition">Read Full Piece</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>`;
+
+        return `
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            ${worldHeaderHTML('World One', "The Writer's Nook", 'A cozy moonlit library of poetry, short stories, essays, and indie publications. Line breaks, stanzas, and Arabic RTL rendering are faithfully preserved.')}
+
+            <div class="parchment-card rounded-2xl p-4 sm:p-5 mb-8 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+              <input id="writing-search" type="text" value="${esc(writingFilter.search)}" placeholder="Search poems, essays, books..." class="flex-1 px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]" />
+              <div class="flex flex-wrap gap-2">
+                <select id="writing-category" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]">
+                  ${['All', 'Poetry', 'Short Stories', 'Essays', 'Books & Publications'].map(c => `<option value="${c}" ${writingFilter.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+                <select id="writing-language" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]">
+                  <option value="All" ${writingFilter.language === 'All' ? 'selected' : ''}>All Languages</option>
+                  <option value="EN" ${writingFilter.language === 'EN' ? 'selected' : ''}>English (LTR)</option>
+                  <option value="AR" ${writingFilter.language === 'AR' ? 'selected' : ''}>العربية (RTL)</option>
+                </select>
+              </div>
+            </div>
+            ${bodyHTML}
+          </section>
+        `;
+      }
+
+      function renderGamesArt() {
+        const items = store.gamesArt.filter(x => x.status === 'published');
+        const bodyHTML = items.length === 0
+          ? emptyStateHTML('A quiet clearing ready for new worlds', 'No games or art projects have been published yet. Use the Admin Dashboard to add indie games, prototypes, illustrations, and demo links.', 'Add in Admin', '#admin')
+          : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${items.map(p => `
+                <div class="parchment-card rounded-2xl overflow-hidden flex flex-col">
+                  ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="w-full h-44 object-cover bg-[#E8DCC8]" onerror="this.style.display='none'" />` : ''}
+                  <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between text-xs mb-2">
+                        <span class="font-semibold text-[#819B83]">${esc(p.projectType || 'Indie Project')}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-[#E8DCC8] text-[#343B38]">${esc(p.devStatus || 'In Progress')}</span>
+                      </div>
+                      <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-2">${esc(p.title)}</h3>
+                      <p class="text-sm text-[#343B38]/85 mb-2">${esc(p.description)}</p>
+                      ${p.role ? `<p class="text-xs text-[#343B38]/75"><strong>Role:</strong> ${esc(p.role)}</p>` : ''}
+                    </div>
+                    ${(p.demoUrl || p.videoUrl) ? `<div class="mt-4 pt-3 border-t border-[#E8DCC8] flex flex-wrap gap-3 text-xs font-semibold">
+                      ${p.demoUrl ? `<a href="${esc(p.demoUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#24344F] hover:text-[#819B83]">Demo Link</a>` : ''}
+                      ${p.videoUrl ? `<a href="${esc(p.videoUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#24344F] hover:text-[#819B83]">Video Link</a>` : ''}
+                    </div>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>`;
+        return `<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">${worldHeaderHTML('World Two', "Little Worlds I've Made", 'An enchanted clearing for indie games, prototypes, digital and traditional art, character design, and visual development.')}${bodyHTML}</section>`;
+      }
+
+      function renderTechProjects() {
+        const items = store.techProjects.filter(x => x.status === 'published');
+        const bodyHTML = items.length === 0
+          ? emptyStateHTML('The observatory instruments are standing by', 'No technical projects are published yet. Add your engineering builds, problem statements, and GitHub links in the Admin Dashboard.', 'Add Tech Project', '#admin')
+          : `<div class="space-y-6">
+              ${items.map(p => `
+                <div class="rounded-2xl p-6 border bg-[#24344F]/55 backdrop-blur-sm" style="border-color: rgba(200,204,214,0.25);">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-serif-literary text-2xl sm:text-3xl font-semibold text-[#F7F2E8]">${esc(p.title)}</h3>
+                    <span class="px-3 py-1 rounded-full text-xs bg-[#C8D8BE]/20 text-[#C8D8BE] border border-[#C8D8BE]/30">${esc(p.devStatus || 'Completed')}</span>
+                  </div>
+                  <p class="text-sm text-[#E8DCC8] mb-4">${esc(p.summary)}</p>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-[#C8CCD6] mb-4">
+                    ${p.problem ? `<div class="p-3 rounded-xl bg-[#18251F]/60 border border-white/10"><p class="font-semibold text-[#F2C9D5] mb-1">Problem</p><p>${esc(p.problem)}</p></div>` : ''}
+                    ${p.solution ? `<div class="p-3 rounded-xl bg-[#18251F]/60 border border-white/10"><p class="font-semibold text-[#C8D8BE] mb-1">Solution</p><p>${esc(p.solution)}</p></div>` : ''}
+                    ${p.contribution ? `<div class="p-3 rounded-xl bg-[#18251F]/60 border border-white/10"><p class="font-semibold text-[#E8DCC8] mb-1">Nour's Contribution</p><p>${esc(p.contribution)}</p></div>` : ''}
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10 text-xs">
+                    <span class="text-[#C8D8BE]">${esc(p.tools || '')}</span>
+                    <div class="flex items-center gap-4 font-medium">
+                      ${p.githubUrl ? `<a href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#F7F2E8] hover:text-[#F2C9D5]">GitHub</a>` : ''}
+                      ${p.liveUrl ? `<a href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="text-[#C8D8BE] hover:text-[#F2C9D5]">Live Demo</a>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`;
+        return `<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">${worldHeaderHTML('World Three', 'My Little Laboratory', 'An enchanted forest observatory for software, embedded systems, AI, robotics, and technical experiments.')}${bodyHTML}</section>`;
+      }
+
+      function renderCollaborations() {
+        const items = store.collaborations.filter(x => x.status === 'published');
+        const bodyHTML = items.length === 0
+          ? emptyStateHTML('Shared notebooks are waiting to be opened', "No collaborations have been published yet. Add team projects with clear credit and Nour's specific responsibilities in the Admin Dashboard.", 'Add Collaboration', '#admin')
+          : `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${items.map(c => `
+                <div class="parchment-card rounded-2xl p-6 space-y-3">
+                  <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F]">${esc(c.title)}</h3>
+                  ${c.team ? `<p class="text-xs text-[#819B83] font-semibold">Team: ${esc(c.team)}</p>` : ''}
+                  <p class="text-sm text-[#343B38]/85">${esc(c.description)}</p>
+                  ${c.role ? `<div class="p-3 rounded-xl bg-[#E8DCC8]/60 text-xs text-[#343B38]"><strong>Nour's Role:</strong> ${esc(c.role)}${c.responsibilities ? `<p class="mt-1">${esc(c.responsibilities)}</p>` : ''}</div>` : ''}
+                  ${c.outcomes ? `<p class="text-xs text-[#343B38]/80"><strong>Outcomes:</strong> ${esc(c.outcomes)}</p>` : ''}
+                  ${c.credits ? `<p class="text-xs italic text-[#343B38]/70">Credits: ${esc(c.credits)}</p>` : ''}
+                  ${c.linkUrl ? `<a href="${esc(c.linkUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-[#24344F] hover:text-[#819B83]">View Project</a>` : ''}
+                </div>
+              `).join('')}
+            </div>`;
+        return `<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">${worldHeaderHTML('World Four', 'Things We Built Together', "A forest workshop of interconnected branches, shared notebooks, and collaborative projects honoring Nour's role alongside the team.")}${bodyHTML}</section>`;
+      }
+
+      function renderSocials() {
+        const items = store.socials.filter(x => x.status === 'published');
+        const bodyHTML = items.length === 0
+          ? emptyStateHTML('No postcards pinned yet', 'Real social media profile URLs can be added through the Admin Dashboard. No handles or follower counts are ever fabricated.', 'Add Social Profile', '#admin')
+          : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${items.map(s => `
+                <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="parchment-card rounded-2xl p-6 hover:-translate-y-1 transition block">
+                  <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-2">${esc(s.platform)}</h3>
+                  ${s.description ? `<p class="text-sm text-[#343B38]/80">${esc(s.description)}</p>` : ''}
+                </a>
+              `).join('')}
+            </div>`;
+        return `<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">${worldHeaderHTML('World Five', 'Elsewhere in My Universe', 'Postcards, writing platforms, art accounts, and glowing windows across the web.')}${bodyHTML}</section>`;
+      }
+
+      function renderAbout() {
+        const s = store.settings;
+        const a = store.about;
+        const listBox = (title, arr) => `
+          <div>
+            <h4 class="font-serif-literary text-lg font-semibold text-[#18251F] mb-2">${esc(title)}</h4>
+            ${(!arr || arr.length === 0)
+              ? `<p class="text-xs italic text-[#343B38]/55">Not yet added in Admin.</p>`
+              : `<ul class="space-y-1.5 text-sm text-[#343B38]">${arr.map(i => `<li>- ${esc(i)}</li>`).join('')}</ul>`}
+          </div>`;
+
+        return `
+          <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            ${worldHeaderHTML('World Six', 'The Girl Behind the Pages', 'A quiet cottage library with pressed flowers, an open notebook, and soft moonlight.')}
+            <div class="parchment-card rounded-2xl p-6 sm:p-10 space-y-8">
+              <div>
+                <p dir="rtl" class="font-arabic text-2xl text-[#819B83] mb-2">${esc(s.arabicName)} — ${esc(s.arabicTagline)}</p>
+                <p class="font-serif-literary italic text-2xl sm:text-3xl text-[#18251F] leading-relaxed">"${esc(s.longIntroduction)}"</p>
+                <div class="mt-5 inline-block px-4 py-1.5 rounded-full bg-[#E8DCC8] text-xs font-bold uppercase tracking-[0.18em] text-[#24344F]">${esc(s.motto)}</div>
+              </div>
+
+              <div>
+                <h3 class="font-serif-literary text-xl font-semibold text-[#18251F] mb-3">Interests</h3>
+                <div class="flex flex-wrap gap-2">
+                  ${s.interests.map(i => `<span class="px-3 py-1.5 rounded-full text-xs sm:text-sm bg-[#C8D8BE]/45 text-[#18251F]">${esc(i)}</span>`).join('')}
+                </div>
+              </div>
+
+              ${(s.showPersonalDetails && s.personalDetails)
+                ? `<div class="p-4 rounded-xl bg-[#E8DCC8]/55 border border-[#E8DCC8] text-sm text-[#343B38]"><strong>A few personal details:</strong> ${esc(s.personalDetails)}</div>`
+                : ''}
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#E8DCC8]">
+                ${listBox('Education', a.education)}
+                ${listBox('Experience', a.experience)}
+                ${listBox('Skills & Tools', a.skills)}
+                ${listBox('Achievements', a.achievements)}
+              </div>
+
+              <div class="pt-6 border-t border-[#E8DCC8] flex flex-wrap items-center justify-between gap-4">
+                ${s.cvUrl
+                  ? `<a href="${esc(s.cvUrl)}" target="_blank" rel="noopener noreferrer" download class="px-5 py-2.5 rounded-full bg-[#24344F] text-[#F7F2E8] hover:bg-[#18251F] text-sm font-medium transition">Download CV</a>`
+                  : `<span class="text-xs italic text-[#343B38]/65">CV file not uploaded yet — configure a CV URL in Admin Settings to enable download.</span>`}
+                <a href="#contact" class="text-sm font-semibold text-[#819B83] hover:text-[#18251F] transition">Leave a little letter</a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderContact() {
+        return `
+          <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            ${worldHeaderHTML('World Seven', 'Leave a Little Letter', 'A lantern-lit clearing with a small mailbox. Letters are stored privately inside the Admin Dashboard inbox.')}
+            <div class="parchment-card rounded-2xl p-6 sm:p-10">
+              <form id="contact-form" class="space-y-4">
+                <input type="text" id="contact-honeypot" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-[#343B38] mb-1">Your Name *</label>
+                    <input type="text" id="contact-name" class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]" placeholder="How should Nour address you?" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-[#343B38] mb-1">Your Email *</label>
+                    <input type="email" id="contact-email" class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]" placeholder="you@example.com" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#343B38] mb-1">Inquiry Category</label>
+                  <select id="contact-category" class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]">
+                    <option>Friendly Note</option>
+                    <option>Poetry / Writing Collaboration</option>
+                    <option>Game Dev / Art Collaboration</option>
+                    <option>Tech Project Inquiry</option>
+                    <option>General Question</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-[#343B38] mb-1">Your Letter *</label>
+                  <textarea rows="5" id="contact-message" class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]" placeholder="Write your thoughts, ideas, or kind words..."></textarea>
+                </div>
+                <p id="contact-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-lg"></p>
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  ${store.settings.publicEmail
+                    ? `<a href="mailto:${esc(store.settings.publicEmail)}" class="text-xs text-[#24344F] underline">Or email directly: ${esc(store.settings.publicEmail)}</a>`
+                    : `<span class="text-xs text-[#343B38]/60">Stored privately for Nour's inbox.</span>`}
+                  <button type="submit" class="px-6 py-2.5 rounded-full bg-[#24344F] text-[#F7F2E8] hover:bg-[#18251F] text-sm font-medium transition">Send Letter</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+
+      // ======================================================================
+      // ADMIN CMS DASHBOARD
+      // ======================================================================
+      function renderAdmin() {
+        if (!adminAuthed) {
+          return `
+            <section class="max-w-md mx-auto px-4 py-20">
+              <div class="parchment-card rounded-2xl p-8 text-center space-y-4">
+                <h2 class="font-serif-literary text-3xl font-semibold text-[#18251F]">Admin Sanctuary</h2>
+                <p class="text-sm text-[#343B38]/80 leading-relaxed">
+                  Enter the demo passphrase (<code>moonlight</code>) to unlock the local CMS dashboard persisted in your browser. For live production hosting, connect this to <strong>Supabase Auth & RLS</strong> (SQL included inside).
+                </p>
+                <form id="admin-login-form" class="space-y-3">
+                  <input id="admin-pass-input" type="password" placeholder="Passphrase (moonlight)" class="w-full px-3 py-2.5 rounded-lg bg-white border border-[#E8DCC8] text-sm text-[#343B38]" />
+                  <button type="submit" class="w-full py-3 rounded-full bg-[#24344F] text-[#F7F2E8] hover:bg-[#18251F] font-medium text-sm transition">Unlock Dashboard</button>
+                </form>
+              </div>
+            </section>
+          `;
+        }
+
+        const tabs = [
+          { id: 'overview', label: 'Overview' },
+          { id: 'writing', label: 'Writing' },
+          { id: 'gamesArt', label: 'Games & Art' },
+          { id: 'techProjects', label: 'Tech Lab' },
+          { id: 'collaborations', label: 'Collabs' },
+          { id: 'socials', label: 'Socials' },
+          { id: 'about', label: 'About & CV' },
+          { id: 'settings', label: 'Site Settings' },
+          { id: 'messages', label: `Inbox (${store.messages.length})` },
+          { id: 'supabase', label: 'Supabase SQL' }
+        ];
+
+        return `
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-[#C8D8BE] font-semibold">Content Management System</p>
+                <h2 class="font-serif-literary text-3xl sm:text-4xl font-semibold text-[#F7F2E8]">Admin Dashboard</h2>
+              </div>
+              <button id="btn-admin-logout" type="button" class="px-4 py-2 rounded-lg border border-[#F2C9D5]/40 text-[#F2C9D5] text-xs font-medium hover:bg-[#F2C9D5]/10">Lock Session</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              ${tabs.map(t => `<button type="button" data-admin-tab="${t.id}" class="btn-admin-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition ${adminTab === t.id ? 'bg-[#C8D8BE] text-[#18251F]' : 'bg-[#24344F]/50 text-[#E8DCC8] hover:bg-[#24344F]'}">${esc(t.label)}</button>`).join('')}
+            </div>
+
+            <div id="admin-tab-panel" class="parchment-card rounded-2xl p-6">${renderAdminTabContent()}</div>
+          </section>
+        `;
+      }
+
+      function renderAdminTabContent() {
+        const pubCount =
+          store.writing.filter(x => x.status === 'published').length +
+          store.gamesArt.filter(x => x.status === 'published').length +
+          store.techProjects.filter(x => x.status === 'published').length +
+          store.collaborations.filter(x => x.status === 'published').length +
+          store.socials.filter(x => x.status === 'published').length;
+        const draftCount =
+          store.writing.filter(x => x.status === 'draft').length +
+          store.gamesArt.filter(x => x.status === 'draft').length +
+          store.techProjects.filter(x => x.status === 'draft').length +
+          store.collaborations.filter(x => x.status === 'draft').length +
+          store.socials.filter(x => x.status === 'draft').length;
+
+        if (adminTab === 'overview') {
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Live Database Overview</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-4">
+              <div class="p-4 rounded-xl bg-white border border-[#E8DCC8] text-center"><p class="font-serif-literary text-3xl font-semibold text-[#24344F]">${pubCount}</p><p class="text-xs text-[#819B83] font-semibold uppercase">Published</p></div>
+              <div class="p-4 rounded-xl bg-white border border-[#E8DCC8] text-center"><p class="font-serif-literary text-3xl font-semibold text-[#24344F]">${draftCount}</p><p class="text-xs text-[#819B83] font-semibold uppercase">Drafts</p></div>
+              <div class="p-4 rounded-xl bg-white border border-[#E8DCC8] text-center"><p class="font-serif-literary text-3xl font-semibold text-[#24344F]">${store.writing.length}</p><p class="text-xs text-[#819B83] font-semibold uppercase">Writings</p></div>
+              <div class="p-4 rounded-xl bg-white border border-[#E8DCC8] text-center"><p class="font-serif-literary text-3xl font-semibold text-[#24344F]">${store.gamesArt.length + store.techProjects.length + store.collaborations.length}</p><p class="text-xs text-[#819B83] font-semibold uppercase">Projects</p></div>
+              <div class="p-4 rounded-xl bg-white border border-[#E8DCC8] text-center"><p class="font-serif-literary text-3xl font-semibold text-[#24344F]">${store.messages.length}</p><p class="text-xs text-[#819B83] font-semibold uppercase">Letters</p></div>
+            </div>
+            <p class="text-xs text-[#343B38]/75">All edits update the public forest immediately and persist locally in your browser.</p>
+          `;
+        }
+
+        if (adminTab === 'writing') {
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Add Writing or Poetry</h3>
+            <form id="form-add-writing" class="space-y-3 mb-8 pb-6 border-b border-[#E8DCC8]">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input name="title" required placeholder="Title *" class="sm:col-span-2 px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <select name="language" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm">
+                  <option value="EN">English (LTR)</option>
+                  <option value="AR">العربية (RTL)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <select name="category" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm">
+                  <option>Poetry</option><option>Short Stories</option><option>Essays</option><option>Books & Publications</option>
+                </select>
+                <select name="status" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm">
+                  <option value="published">Published</option><option value="draft">Draft</option>
+                </select>
+                <input type="date" name="publishedDate" value="${new Date().toISOString().slice(0, 10)}" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              </div>
+              <input name="summary" placeholder="Short summary (optional)" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              <textarea name="body" required rows="6" placeholder="Write here... Line breaks and stanzas are preserved exactly." class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"></textarea>
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#24344F] text-[#F7F2E8] text-sm font-medium">Save Writing</button>
+            </form>
+            ${renderAdminList('writing', store.writing)}
+          `;
+        }
+
+        if (adminTab === 'gamesArt') {
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Add Game or Art Project</h3>
+            <form id="form-add-gamesArt" class="space-y-3 mb-8 pb-6 border-b border-[#E8DCC8]">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input name="title" required placeholder="Project Title *" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="projectType" placeholder="Type (Indie Game, Illustration)" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="devStatus" placeholder="Status (In Progress, Released)" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              </div>
+              <input name="role" placeholder="Your Role" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              <textarea name="description" rows="3" placeholder="Description" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input name="imageUrl" placeholder="Cover Image URL (optional)" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="demoUrl" placeholder="Demo URL (optional)" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <select name="status" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"><option value="published">Published</option><option value="draft">Draft</option></select>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#24344F] text-[#F7F2E8] text-sm font-medium">Save Project</button>
+            </form>
+            ${renderAdminList('gamesArt', store.gamesArt)}
+          `;
+        }
+
+        if (adminTab === 'techProjects') {
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Add Tech Lab Project</h3>
+            <form id="form-add-techProjects" class="space-y-3 mb-8 pb-6 border-b border-[#E8DCC8]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="title" required placeholder="Project Title *" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="tools" placeholder="Tools / Stack (comma separated)" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              </div>
+              <textarea name="summary" rows="2" placeholder="Short summary" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <textarea name="problem" rows="2" placeholder="Problem" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"></textarea>
+                <textarea name="solution" rows="2" placeholder="Solution" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"></textarea>
+                <textarea name="contribution" rows="2" placeholder="Nour's Contribution" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input name="githubUrl" placeholder="GitHub URL" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="liveUrl" placeholder="Live Demo URL" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <select name="status" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"><option value="published">Published</option><option value="draft">Draft</option></select>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#24344F] text-[#F7F2E8] text-sm font-medium">Save Tech Project</button>
+            </form>
+            ${renderAdminList('techProjects', store.techProjects)}
+          `;
+        }
+
+        if (adminTab === 'collaborations') {
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Add Collaboration</h3>
+            <form id="form-add-collaborations" class="space-y-3 mb-8 pb-6 border-b border-[#E8DCC8]">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="title" required placeholder="Project Name *" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="team" placeholder="Team / Collaborators" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="role" placeholder="Nour's Role" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="credits" placeholder="Credits / Acknowledgments" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              </div>
+              <textarea name="description" rows="2" placeholder="Description" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"></textarea>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="linkUrl" placeholder="Project Link URL" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <select name="status" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"><option value="published">Published</option><option value="draft">Draft</option></select>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#24344F] text-[#F7F2E8] text-sm font-medium">Save Collaboration</button>
+            </form>
+            ${renderAdminList('collaborations', store.collaborations)}
+          `;
+        }
+
+        if (adminTab === 'socials') {
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Add Social Profile</h3>
+            <form id="form-add-socials" class="space-y-3 mb-8 pb-6 border-b border-[#E8DCC8]">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input name="platform" required placeholder="Platform Name *" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <input name="url" required placeholder="Real Profile URL *" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+                <select name="status" class="px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm"><option value="published">Published</option><option value="draft">Draft</option></select>
+              </div>
+              <input name="description" placeholder="Short description (optional)" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#24344F] text-[#F7F2E8] text-sm font-medium">Save Social Link</button>
+            </form>
+            ${renderAdminList('socials', store.socials)}
+          `;
+        }
+
+        if (adminTab === 'about') {
+          const a = store.about;
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">About Me & CV</h3>
+            <form id="form-about" class="space-y-4">
+              <label class="flex items-center gap-2 text-sm text-[#343B38]">
+                <input type="checkbox" name="showPersonalDetails" ${store.settings.showPersonalDetails ? 'checked' : ''} />
+                <span>Show personal details publicly (${esc(store.settings.personalDetails)})</span>
+              </label>
+              <div>
+                <label class="block text-xs font-semibold mb-1">CV Download URL (optional)</label>
+                <input name="cvUrl" value="${esc(store.settings.cvUrl)}" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-semibold mb-1">Education (one per line)</label><textarea name="education" rows="4" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm">${esc((a.education || []).join('\n'))}</textarea></div>
+                <div><label class="block text-xs font-semibold mb-1">Experience (one per line)</label><textarea name="experience" rows="4" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm">${esc((a.experience || []).join('\n'))}</textarea></div>
+                <div><label class="block text-xs font-semibold mb-1">Skills & Tools (one per line)</label><textarea name="skills" rows="4" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm">${esc((a.skills || []).join('\n'))}</textarea></div>
+                <div><label class="block text-xs font-semibold mb-1">Achievements (one per line)</label><textarea name="achievements" rows="4" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm">${esc((a.achievements || []).join('\n'))}</textarea></div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#24344F] text-[#F7F2E8] text-sm font-medium">Save About Sections</button>
+            </form>
+          `;
+        }
+
+        if (adminTab === 'settings') {
+          const s = store.settings;
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Site Settings</h3>
+            <form id="form-settings" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-semibold mb-1">Display Name</label><input name="displayName" value="${esc(s.displayName)}" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" /></div>
+                <div><label class="block text-xs font-semibold mb-1">Arabic Name</label><input name="arabicName" dir="rtl" value="${esc(s.arabicName)}" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm font-arabic" /></div>
+              </div>
+              <div><label class="block text-xs font-semibold mb-1">Tagline</label><input name="tagline" value="${esc(s.tagline)}" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Arabic Tagline</label><input name="arabicTagline" dir="rtl" value="${esc(s.arabicTagline)}" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm font-arabic" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Currently Exploring Banner (empty to hide)</label><input name="currentlyExploring" value="${esc(s.currentlyExploring)}" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Public Contact Email (optional)</label><input type="email" name="publicEmail" value="${esc(s.publicEmail)}" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" /></div>
+              <div><label class="block text-xs font-semibold mb-1">Footer Text</label><input name="footerText" value="${esc(s.footerText)}" class="w-full px-3 py-2 rounded-lg bg-white border border-[#E8DCC8] text-sm" /></div>
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#24344F] text-[#F7F2E8] text-sm font-medium">Save Site Settings</button>
+            </form>
+          `;
+        }
+
+        if (adminTab === 'messages') {
+          if (store.messages.length === 0) {
+            return `<h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-3">Private Mailbox</h3><p class="text-sm italic text-[#343B38]/65">No letters received yet.</p>`;
+          }
+          return `
+            <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F] mb-4">Private Mailbox (${store.messages.length})</h3>
+            <div class="space-y-3">
+              ${store.messages.map(m => `
+                <div class="p-4 rounded-xl bg-white border border-[#E8DCC8] space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-semibold text-sm text-[#18251F]">${esc(m.name)} (${esc(m.email)})</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs px-2 py-0.5 rounded-full bg-[#E8DCC8] text-[#343B38]">${esc(m.category)}</span>
+                      <button type="button" data-del-col="messages" data-del-id="${esc(m.id)}" class="btn-del-item text-xs text-red-700 underline">Delete</button>
+                    </div>
+                  </div>
+                  <p class="text-sm text-[#343B38] whitespace-pre-wrap">${esc(m.message)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        if (adminTab === 'supabase') {
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-serif-literary text-2xl font-semibold text-[#18251F]">Production Supabase Setup (SQL & RLS)</h3>
+                <p class="text-xs text-[#343B38]/80">Run this migration in your Supabase SQL Editor to create all tables and Row Level Security policies.</p>
+              </div>
+              <button type="button" id="btn-copy-sql" class="px-4 py-2 rounded-lg bg-[#24344F] text-[#F7F2E8] text-xs font-medium">Copy SQL</button>
+            </div>
+            <pre class="p-4 rounded-xl bg-[#18251F] text-[#C8D8BE] text-xs overflow-x-auto max-h-96">${esc(SUPABASE_SQL_SCHEMA)}</pre>
+          `;
+        }
+
+        return '';
+      }
+
+      function renderAdminList(collection, arr) {
+        if (!arr || arr.length === 0) return `<p class="text-sm italic text-[#343B38]/65">No entries saved yet.</p>`;
+        return `<div class="space-y-2">${arr.map(item => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white border border-[#E8DCC8]">
+            <div>
+              <p class="font-semibold text-sm text-[#18251F]">${esc(item.title || item.platform)}</p>
+              <p class="text-xs text-[#343B38]/70">${esc(item.status || 'published')}</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <button type="button" data-toggle-col="${collection}" data-toggle-id="${esc(item.id)}" class="btn-toggle-status text-[#24344F] underline">${item.status === 'published' ? 'Move to Draft' : 'Publish'}</button>
+              <button type="button" data-del-col="${collection}" data-del-id="${esc(item.id)}" class="btn-del-item text-red-700 underline">Delete</button>
+            </div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      // ======================================================================
+      // MAIN ROUTER & EVENT BINDING
+      // ======================================================================
+      function render() {
+        const route = currentRoute();
+        renderChrome(route);
+
+        const root = document.getElementById('app-root');
+        if (route === 'home') root.innerHTML = renderHome();
+        else if (route === 'writing') root.innerHTML = renderWriting();
+        else if (route === 'games-art') root.innerHTML = renderGamesArt();
+        else if (route === 'tech-projects') root.innerHTML = renderTechProjects();
+        else if (route === 'collaborations') root.innerHTML = renderCollaborations();
+        else if (route === 'socials') root.innerHTML = renderSocials();
+        else if (route === 'about') root.innerHTML = renderAbout();
+        else if (route === 'contact') root.innerHTML = renderContact();
+        else if (route === 'admin') root.innerHTML = renderAdmin();
+        else root.innerHTML = renderHome();
+
+        bindDynamicEvents(route);
+      }
+
+      function bindDynamicEvents(route) {
+        if (route === 'home') {
+          const btnEnter = document.getElementById('btn-enter-universe');
+          if (btnEnter) {
+            btnEnter.addEventListener('click', () => {
+              document.getElementById('portals-section')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+            });
+          }
+        }
+
+        if (route === 'writing') {
+          const s = document.getElementById('writing-search');
+          const c = document.getElementById('writing-category');
+          const l = document.getElementById('writing-language');
+          if (s) s.addEventListener('input', (e) => { writingFilter.search = e.target.value; render(); });
+          if (c) c.addEventListener('change', (e) => { writingFilter.category = e.target.value; render(); });
+          if (l) l.addEventListener('change', (e) => { writingFilter.language = e.target.value; render(); });
+          document.querySelectorAll('.btn-read-writing').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const entry = store.writing.find(w => w.id === btn.dataset.readId);
+              if (entry) openReadingModal(entry);
+            });
+          });
+        }
+
+        if (route === 'contact') {
+          const form = document.getElementById('contact-form');
+          if (form) {
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              if (document.getElementById('contact-honeypot').value) return;
+              const name = document.getElementById('contact-name').value.trim();
+              const email = document.getElementById('contact-email').value.trim();
+              const category = document.getElementById('contact-category').value;
+              const message = document.getElementById('contact-message').value.trim();
+              const errEl = document.getElementById('contact-error');
+              if (!name || !email || !message) {
+                errEl.textContent = 'Please fill in your name, email, and message.';
+                errEl.classList.remove('hidden');
+                return;
+              }
+              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errEl.textContent = 'Please enter a valid email address.';
+                errEl.classList.remove('hidden');
+                return;
+              }
+              errEl.classList.add('hidden');
+              store.messages.unshift({ id: genId(), name, email, category, message, createdAt: new Date().toISOString() });
+              saveStore();
+              form.reset();
+              showToast('Your letter has been gently placed in the mailbox.');
+            });
+          }
+        }
+
+        if (route === 'admin') {
+          const loginForm = document.getElementById('admin-login-form');
+          if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const pass = document.getElementById('admin-pass-input').value;
+              if (pass === ADMIN_DEMO_PASS) {
+                adminAuthed = true;
+                showToast('Admin dashboard unlocked.');
+                render();
+              } else {
+                showToast('Incorrect passphrase. Demo passphrase is: moonlight', 'error');
+              }
+            });
+          }
+
+          const logoutBtn = document.getElementById('btn-admin-logout');
+          if (logoutBtn) logoutBtn.addEventListener('click', () => { adminAuthed = false; render(); });
+
+          document.querySelectorAll('.btn-admin-tab').forEach(btn => {
+            btn.addEventListener('click', () => { adminTab = btn.dataset.adminTab; render(); });
+          });
+
+          const copyBtn = document.getElementById('btn-copy-sql');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              if (navigator.clipboard) navigator.clipboard.writeText(SUPABASE_SQL_SCHEMA);
+              showToast('Supabase SQL schema copied to clipboard.');
+            });
+          }
+
+          // Generic add handlers
+          ['writing', 'gamesArt', 'techProjects', 'collaborations', 'socials'].forEach(col => {
+            const f = document.getElementById(`form-add-${col}`);
+            if (f) {
+              f.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const data = Object.fromEntries(new FormData(f).entries());
+                data.id = genId();
+                store[col].unshift(data);
+                saveStore();
+                showToast('Entry saved.');
+                render();
+              });
+            }
+          });
+
+          const aboutForm = document.getElementById('form-about');
+          if (aboutForm) {
+            aboutForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const fd = new FormData(aboutForm);
+              const splitLines = (v) => String(v || '').split('\n').map(x => x.trim()).filter(Boolean);
+              store.settings.showPersonalDetails = aboutForm.querySelector('[name="showPersonalDetails"]').checked;
+              store.settings.cvUrl = String(fd.get('cvUrl') || '').trim();
+              store.about = {
+                education: splitLines(fd.get('education')),
+                experience: splitLines(fd.get('experience')),
+                skills: splitLines(fd.get('skills')),
+                achievements: splitLines(fd.get('achievements'))
+              };
+              saveStore();
+              showToast('About Me sections saved.');
+              render();
+            });
+          }
+
+          const settingsForm = document.getElementById('form-settings');
+          if (settingsForm) {
+            settingsForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const fd = new FormData(settingsForm);
+              store.settings.displayName = String(fd.get('displayName') || '').trim() || 'Nour The Poet';
+              store.settings.arabicName = String(fd.get('arabicName') || '').trim() || 'نور';
+              store.settings.tagline = String(fd.get('tagline') || '').trim();
+              store.settings.arabicTagline = String(fd.get('arabicTagline') || '').trim();
+              store.settings.currentlyExploring = String(fd.get('currentlyExploring') || '').trim();
+              store.settings.publicEmail = String(fd.get('publicEmail') || '').trim();
+              store.settings.footerText = String(fd.get('footerText') || '').trim();
+              saveStore();
+              showToast('Site settings saved.');
+              render();
+            });
+          }
+
+          document.querySelectorAll('.btn-toggle-status').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const col = btn.dataset.toggleCol;
+              const id = btn.dataset.toggleId;
+              const item = store[col].find(x => x.id === id);
+              if (item) {
+                item.status = item.status === 'published' ? 'draft' : 'published';
+                saveStore();
+                showToast(`Moved to ${item.status}.`);
+                render();
+              }
+            });
+          });
+
+          document.querySelectorAll('.btn-del-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+              pendingDelete = { col: btn.dataset.delCol, id: btn.dataset.delId };
+              const modal = document.getElementById('confirm-modal');
+              modal.classList.remove('hidden');
+              modal.classList.add('flex');
+            });
+          });
+        }
+      }
+
+      function openReadingModal(entry) {
+        const modal = document.getElementById('reading-modal');
+        const content = document.getElementById('reading-content');
+        const isAR = entry.language === 'AR';
+        content.innerHTML = `
+          <div class="mb-6" dir="${isAR ? 'rtl' : 'ltr'}">
+            <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-[#819B83] font-semibold mb-2">
+              <span>${esc(entry.category)}</span>
+              <span>/</span>
+              <span>${isAR ? 'العربية' : 'English'}</span>
+              ${entry.publishedDate ? `<span>/</span><span>${esc(entry.publishedDate)}</span>` : ''}
+            </div>
+            <h2 id="reading-title" class="text-3xl sm:text-4xl font-semibold text-[#18251F] mb-3 ${isAR ? 'font-arabic leading-relaxed' : 'font-serif-literary'}">${esc(entry.title)}</h2>
+            ${entry.summary ? `<p class="italic text-[#343B38]/80 text-base border-l-2 border-[#F2C9D5] pl-3">${esc(entry.summary)}</p>` : ''}
+          </div>
+          <div class="border-t border-[#E8DCC8] pt-6">
+            <div dir="${isAR ? 'rtl' : 'ltr'}" class="whitespace-pre-wrap text-lg leading-relaxed text-[#343B38] ${isAR ? 'font-arabic text-xl leading-[2.1]' : (entry.category === 'Poetry' ? 'font-serif-literary italic text-xl leading-[1.9]' : 'font-serif-literary text-lg leading-[1.85]')}">${esc(entry.body)}</div>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      // Global chrome event listeners
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        document.getElementById('mobile-drawer').classList.toggle('hidden');
+      });
+
+      document.getElementById('btn-reduced-motion').addEventListener('click', () => {
+        reducedMotion = !reducedMotion;
+        document.body.classList.toggle('reduced-motion', reducedMotion);
+        const lbl = document.getElementById('motion-label');
+        if (lbl) lbl.textContent = reducedMotion ? 'Motion: Off' : 'Motion: On';
+      });
+
+      document.getElementById('btn-close-reading').addEventListener('click', () => {
+        const m = document.getElementById('reading-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      document.getElementById('btn-cancel-delete').addEventListener('click', () => {
+        pendingDelete = null;
+        const m = document.getElementById('confirm-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      document.getElementById('btn-confirm-delete').addEventListener('click', () => {
+        if (pendingDelete) {
+          store[pendingDelete.col] = store[pendingDelete.col].filter(x => x.id !== pendingDelete.id);
+          saveStore();
+          pendingDelete = null;
+          showToast('Item deleted.');
+          render();
+        }
+        const m = document.getElementById('confirm-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      window.addEventListener('hashchange', () => {
+        document.getElementById('mobile-drawer').classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        render();
+      });
+
+      // Boot
+      render();
+    })();
+  </script>
+</body>
+</html>
